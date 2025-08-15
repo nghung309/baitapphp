@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lộ trình bài tập</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>Lộ trình bài tập</h1>
+    <div class="container">
+        <div class="week" data-week="1">
+            <h2>Tuần 1: PHP Cơ Bản</h2>
+            <button class="week-toggle" onclick="toggleWeek(this)">Hiển thị</button>
+            <ul class="show">
+                <li>
+                    Bài tập 1:Viết chương trình Hello World  <span class="status">Hoàn thành</span>
+                    <button class="task-button" onclick="window.location.href='task1.php'">Hiển thị</button>
+                </li>
+                <li>
+                    Bài tập 2: Viết Bảng hiện thị thông tin <span class="status">Hoàn thành</span>
+                    <button class="task-button" onclick="window.location.href='task2.php'">Hiển thị</button>
+                </li>
+                <li >
+                    Bài tập 3: Thực hiện phép tính <span class="status"> Hoàn thành</span>
+                    <button class="task-button" onclick="window.location.href='task3.php'">Hiển thị</button>
+                </li>
+                <li >
+                    Bài tập 4: Xử lí mảng <span class="status">Hoàn thành</span>
+                    <button class="task-button" onclick="window.location.href='task4.php'">Hiển thị</button>
+                </li>
+            </ul>
+            <div class="last-updated">Cập nhật lần cuối: 15/08/2025 14:53</div>
+        </div>
+        <div class="week" data-week="2">
+            <h2>Tuần 2</h2>
+            <button class="week-toggle" onclick="toggleWeek(this)" disabled>Hiển thị</button>
+            <ul>
+                <li class="pending">
+                    Bài tập 1<span class="status pending">Chưa hoàn thành</span>
+                    <button class="task-button" onclick="window.location.href='task5.html'">Hiển thị</button>
+                </li>
+                <li class="pending">
+                    Bài tập 2 <span class="status pending">Chưa hoàn thành</span>
+                    <button class="task-button" onclick="window.location.href='task6.html'">Hiển thị</button>
+                </li>
+            </ul>
+            <div class="last-updated">Cập nhật lần cuối: 15/08/2025 14:53</div>
+        </div>
+        <div class="week" data-week="3">
+            <h2>Tuần 3</h2>
+            <button class="week-toggle" onclick="toggleWeek(this)" disabled>Hiển thị</button>
+            <ul>
+                <li class="pending">
+                    Bài tập 1: Viết hàm tính tổng <span class="status pending">Chưa hoàn thành</span>
+                    <button class="task-button" onclick="window.location.href='task7.html'">Hiển thị</button>
+                </li>
+                <li class="pending">
+                    Bài tập 2: Xử lý mảng số nguyên <span class="status pending">Chưa hoàn thành</span>
+                    <button class="task-button" onclick="window.location.href='task8.html'">Hiển thị</button>
+                </li>
+            </ul>
+            <div class="last-updated">Cập nhật lần cuối: 15/08/2025 14:53</div>
+        </div>
+    </div>
+    <script>
+        // Hàm toggle hiển thị/ẩn tuần
+        function toggleWeek(button) {
+            const ul = button.nextElementSibling;
+            ul.classList.toggle('show');
+            button.textContent = ul.classList.contains('show') ? 'Ẩn' : 'Hiển thị';
+            checkWeekCompletion();
+        }
+
+        // Hàm kiểm tra trạng thái hoàn thành của tuần
+        function checkWeekCompletion() {
+            const weeks = document.querySelectorAll('.week');
+            weeks.forEach((week, index) => {
+                if (index === 0) return; // Tuần 1 luôn mở
+                const prevWeek = weeks[index - 1];
+                const prevWeekItems = prevWeek.querySelectorAll('ul li');
+                const allCompleted = Array.from(prevWeekItems).every(item => !item.classList.contains('pending'));
+                const button = week.querySelector('.week-toggle');
+                button.disabled = !allCompleted;
+            });
+        }
+
+        // Hàm cập nhật thời gian tự động
+        function updateLastUpdated() {
+            const lastUpdatedElements = document.querySelectorAll('.last-updated');
+            const now = new Date();
+            const formattedDate = now.toLocaleString('vi-VN', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            lastUpdatedElements.forEach(element => {
+                element.textContent = `Cập nhật lần cuối: ${formattedDate}`;
+            });
+        }
+
+        // Gọi hàm kiểm tra khi tải trang
+        checkWeekCompletion();
+
+        // Gọi hàm cập nhật thời gian khi tải trang
+        updateLastUpdated();
+
+        // Cập nhật thời gian mỗi 60 giây
+        setInterval(updateLastUpdated, 60000);
+    </script>
+
+</body>
+</html>
